@@ -1,0 +1,15 @@
+[Unit]
+Description=TikTok Trends FastAPI App
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/tiktok-trends
+ExecStart=/root/tiktok-trends/venv/bin/uvicorn backend.main:app --host 127.0.0.1 --port 8888
+Restart=always
+RestartSec=5
+Environment=PYTHONPATH=/root/tiktok-trends
+
+[Install]
+WantedBy=multi-user.target
